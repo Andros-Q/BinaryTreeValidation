@@ -26,6 +26,8 @@ Este árbol cumple la propiedad de orden y el programa imprime el resultado junt
 │   ├── App.java          # Construcción del ejemplo y ejecución
 │   ├── Nodo.java         # Estructura de cada nodo
 │   └── binaryTree.java   # Recorridos y validación
+├── pruebas/
+│   └── PruebasArbol.java # Casos de prueba manuales
 └── README.md
 ```
 
@@ -43,6 +45,28 @@ java -cp bin App
 ```
 
 Los archivos `.class`, `bin/`, `.vscode/` y `.metals/` están excluidos mediante `.gitignore`.
+
+## Casos de prueba
+
+El archivo `pruebas/PruebasArbol.java` comprueba las siguientes situaciones:
+
+- árbol vacío;
+- árbol con un solo nodo;
+- árbol válido con varios niveles;
+- hijo izquierdo mayor que la raíz;
+- hijo derecho menor que la raíz;
+- error profundo dentro de un subárbol.
+
+Cada prueba compara el resultado de `isBinaryTree` con el resultado esperado. Si alguna comparación falla, el programa lanza un error; si todas pasan, muestra `Pruebas finalizadas correctamente.`
+
+Para compilar y ejecutar las pruebas:
+
+```bash
+rm -rf /tmp/btv-classes
+mkdir -p /tmp/btv-classes
+javac -d /tmp/btv-classes src/*.java pruebas/PruebasArbol.java
+java -cp /tmp/btv-classes PruebasArbol
+```
 
 ## Informe
 
