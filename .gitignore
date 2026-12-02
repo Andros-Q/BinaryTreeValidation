@@ -1,0 +1,16 @@
+# Archivos compilados de Java
+*.class
+
+# Salida de compilación del proyecto
+bin/
+
+# Configuración local de Visual Studio Code
+.vscode/
+
+# Metadatos y registros de Metals/Scala
+.metals/
+
+# Archivos temporales y del sistema operativo
+*.log
+.DS_Store
+Thumbs.db
