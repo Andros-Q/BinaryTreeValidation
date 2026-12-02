@@ -13,8 +13,7 @@
         System.out.print(x.llave + " ");
         inorder(x.right);
     }
- 
-}
+  }
     
   //Encuentra el minimo desplazandose bien ala izquerda
   public Nodo treeMinimum(Nodo x){
@@ -23,7 +22,8 @@
     }
     return x;//Devuelve el nodo mas pequeño del arbol
   }
- //Encuentra el maximo desplazandome bien ala derecha
+
+  //Encuentra el maximo desplazandome bien ala derecha
   public Nodo treeMax(Nodo x){
 
     while(x.right != null){
@@ -46,12 +46,14 @@
         if(min.llave > x.llave) return false;
         
     }
+
     //Valido que exista subarbol derecho
     if(x.right != null){
         Nodo max = treeMinimum(x.right);
         if(max.llave < x.llave) return false;
     }
-  //Se realizan las llamadas recursivas y ambas deben ser verdaderas para poder validar que cumplen la propiedad de orden
+
+    //Se realizan las llamadas recursivas y ambas deben ser verdaderas para poder validar que cumplen la propiedad de orden
     return isBinaryTree(x.left) && isBinaryTree(x.right);
   }
 

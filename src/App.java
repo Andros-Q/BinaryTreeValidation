@@ -15,6 +15,7 @@ public class App {
 
         Nodo n17 = new Nodo(17);
         Nodo n20 = new Nodo(20);
+        
         //Definiendo donde van los nodos hijos
         n15.left = n6;
         n15.right = n18;
