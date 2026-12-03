@@ -53,8 +53,10 @@ El archivo `pruebas/PruebasArbol.java` comprueba las siguientes situaciones:
 - árbol vacío;
 - árbol con un solo nodo;
 - árbol válido con varios niveles;
-- hijo izquierdo mayor que la raíz;
-- hijo derecho menor que la raíz;
+- árbol válido con varios nodos a la izquierda;
+- árbol válido con varios nodos a la derecha;
+- nodo inválido dentro del subárbol izquierdo;
+- nodo inválido dentro del subárbol derecho;
 - error profundo dentro de un subárbol.
 
 Cada prueba compara el resultado de `isBinaryTree` con el resultado esperado. Si alguna comparación falla, el programa lanza un error; si todas pasan, muestra `Pruebas finalizadas correctamente.`

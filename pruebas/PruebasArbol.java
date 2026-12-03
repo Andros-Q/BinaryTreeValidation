@@ -9,10 +9,10 @@ public class PruebasArbol {
         //Un arbol vacio cumple la propiedad de orden.
         probar("Árbol vacío", null, true);
 
-        // Un arbol con un solo nodo tambien es valido.
+        //Un arbol con un solo nodo tambien es valido.
         probar("Un solo nodo", nodo(10), true);
 
-        // Construccion de un arbol binario de busqueda valido:
+        //Construccion de un arbol binario de busqueda valido:
         Nodo valido = nodo(15);
         valido.left = nodo(6);
         valido.right = nodo(18);
@@ -22,15 +22,35 @@ public class PruebasArbol {
         valido.right.right = nodo(20);
         probar("Árbol válido con varios niveles", valido, true);
 
-        //Caso invalido: el hijo izquierdo no puede ser mayor que la raíz.
-        Nodo izquierdoInvalido = nodo(15);
-        izquierdoInvalido.left = nodo(20);
-        probar("Hijo izquierdo mayor que la raíz", izquierdoInvalido, false);
+        //Segundo árbol válido: contiene varios nodos a la izquierda.
+        Nodo validoIzquierda = nodo(10);
+        validoIzquierda.left = nodo(8);
+        validoIzquierda.left.left = nodo(4);
+        validoIzquierda.left.right = nodo(9);
+        probar("Árbol válido con varios nodos a la izquierda", validoIzquierda, true);
 
-        //Caso invalido: el hijo derecho no puede ser menor que la raíz.
+        //Tercer árbol válido: contiene varios nodos a la derecha.
+        Nodo validoDerecha = nodo(10);
+        validoDerecha.right = nodo(14);
+        validoDerecha.right.left = nodo(12);
+        validoDerecha.right.right = nodo(18);
+        probar("Árbol válido con varios nodos a la derecha", validoDerecha, true);
+
+        //Caso invalido: hay un nodo incorrecto dentro del subarbol izquierdo.
+        Nodo izquierdoInvalido = nodo(15);
+        izquierdoInvalido.left = nodo(6);
+        izquierdoInvalido.right = nodo(25);
+        izquierdoInvalido.left.left = nodo(3);
+        izquierdoInvalido.left.right = nodo(20);
+        probar("Nodo inválido dentro del subárbol izquierdo", izquierdoInvalido, false);
+
+        //Caso invalido: hay un nodo incorrecto dentro del subarbol derecho.
         Nodo derechoInvalido = nodo(15);
-        derechoInvalido.right = nodo(10);
-        probar("Hijo derecho menor que la raíz", derechoInvalido, false);
+        derechoInvalido.left = nodo(6);
+        derechoInvalido.right = nodo(18);
+        derechoInvalido.right.left = nodo(10);
+        derechoInvalido.right.right = nodo(20);
+        probar("Nodo inválido dentro del subárbol derecho", derechoInvalido, false);
 
         //Caso invalido en un nivel mas profundo del subarbol izquierdo.
         //El valor 16 debería estar en el subarbol derecho de 15.
